@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AZARK — Personal Portfolio
 
-## Getting Started
+The personal site of AZARK: a bilingual (Persian / English) portfolio for systems engineering,
+AI systems, software architecture and digital product work.
 
-First, run the development server:
+Built with Next.js (App Router), React, TypeScript and Tailwind CSS. Fully static, frontend-only,
+with no backend, database, CMS, analytics or contact form.
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm start        # serve the production build
+npm run lint     # eslint
+npx tsc --noEmit # type check
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Routes
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Route | Purpose |
+| --- | --- |
+| `/` | Language landing page (links to `/fa` and `/en`, no IP-based redirect) |
+| `/fa`, `/en` | Localized home page (`fa` → `dir="rtl"`, `en` → `dir="ltr"`) |
+| `/[locale]/projects/[slug]` | Data-driven case study, 404 for unknown or unpublished slugs |
+| `/[locale]/writing/[slug]` | Data-driven article, 404 when no published article exists |
+| `/sitemap.xml`, `/robots.txt` | Generated from published, indexable content |
+| `/opengraph-image` | Generated social preview (1200×630) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Unmatched URLs render a bilingual 404 (`src/app/global-not-found.tsx`).
 
-## Learn More
+## Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+  proxy.ts              404 guard: unknown project/article slugs never reach a page
+  app/                  routes, metadata routes, global styles
+  components/
+    shell/              header, mobile navigation, language switch, footer
+    home/               home page sections
+    projects/           card, hero, section, evidence gallery, visuals
+    writing/            article card and layout
+    ui/                 container, button, badge, card, heading, empty state, icons
+  content/
+    locales/            EN + FA dictionaries (EN defines the Dictionary type)
+    projects/           project entries (typed, bilingual, editorial metadata)
+    profile.ts          identity + contact fields
+    capabilities.ts     areas of work with explicit publication state
+    experiments.ts      lab entries (empty by design)
+    writing/            articles (empty by design)
+  lib/                  locale, content access, metadata, routes, fonts, site constants
+  types/content.ts      content model
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Content model and publication safety
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Every project, capability, experiment and article carries an `EditorialMeta` record:
 
-## Deploy on Vercel
+```ts
+{
+  publicationStatus: "published" | "draft" | "hidden" | "needs-verification";
+  evidenceLevel: "snapshot-backed" | "owner-provided" | "proposed-copy" | "needs-verification";
+  ownerApprovedAt: string | null;   // ISO date
+  lastReviewedAt: string;           // ISO date
+  notes?: string;                   // internal only, never rendered
+}
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`src/lib/content.ts` → `isPublishable()` is the single gate: content renders only when it is
+`published` **and** not `needs-verification`. Drafts never reach pages, navigation or the sitemap.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Copy is bilingual by construction (`Localized<T> = Record<"en" | "fa", T>`), so a project cannot
+exist in only one locale. Articles are per-locale and linked by `translationKey`; the language
+switch preserves the page only when a genuine translation exists and otherwise returns to the
+locale home page.
+
+## Editorial rules this codebase enforces
+
+- No invented facts, metrics, clients, screenshots, contact details or social links.
+- Project status, technology claims and role scope stay within the supplied evidence; unverified
+  stacks are omitted rather than guessed.
+- Conceptual illustrations are labelled as conceptual everywhere they appear.
+- The lab and writing sections render deliberate empty states until real entries exist.
+- Status is always conveyed as text, never by colour alone.
+
+## What still needs the owner
+
+See [`CONTENT_REVIEW.md`](./CONTENT_REVIEW.md) for the actionable checklist (contact details,
+portrait, wordmark, project evidence, role/status confirmations, verified stacks) and
+[`ASSET_MANIFEST.md`](./ASSET_MANIFEST.md) for every expected asset and its current state.

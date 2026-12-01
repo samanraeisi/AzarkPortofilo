@@ -1,26 +1,144 @@
 @import "tailwindcss";
 
+/*
+ * AZARK brand palette (owner-supplied, six core tokens).
+ * These exact values are the design system source of truth.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-background: #071d16;
+  --color-surface-deep: #0e3b2e;
+  --color-surface: #174d38;
+  --color-primary: #2e7d5b;
+  --color-accent: #5be9b7;
+  --color-foreground: #d6f7e8;
+
+  --az-header-height: 4.5rem;
+}
+
+@theme {
+  --color-background: #071d16;
+  --color-surface-deep: #0e3b2e;
+  --color-surface: #174d38;
+  --color-primary: #2e7d5b;
+  --color-accent: #5be9b7;
+  --color-foreground: #d6f7e8;
+
+  --radius-card: 1.25rem;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-persian: var(--font-vazirmatn), var(--font-geist-sans), Tahoma, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  html[lang="fa"] body {
+    font-family: var(--font-persian);
+    line-height: 1.9;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: #071d16;
+  }
+
+  :where(a, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+  }
+
+  section[id],
+  main[id] {
+    scroll-margin-top: calc(var(--az-header-height) + 1rem);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 78rem;
+  padding-inline: 1.25rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+
+  @media (width >= 64rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Keeps Latin technical strings readable inside RTL paragraphs. */
+@utility latin {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: var(--font-sans);
+}
+
+/* Static, very light grain used only inside the hero artwork. */
+@utility grain-layer {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  opacity: 0.035;
+}
+
+@layer components {
+  .ambient-glow {
+    background-image: radial-gradient(
+        60% 60% at 50% 0%,
+        color-mix(in oklab, var(--color-primary) 45%, transparent) 0%,
+        transparent 70%
+      ),
+      radial-gradient(
+        40% 50% at 85% 20%,
+        color-mix(in oklab, var(--color-accent) 12%, transparent) 0%,
+        transparent 70%
+      );
+  }
+
+  .hero-reveal {
+    animation: az-hero-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes az-hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 }

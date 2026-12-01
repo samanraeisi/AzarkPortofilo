@@ -1,9 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    // The app uses two root layouts (language landing + localized site), so
+    // unmatched URLs need an app-level 404 document.
+    globalNotFound: true,
+  },
   turbopack: {
     rules: {
       "*.css": {
