@@ -1,24 +1,24 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 import { cx } from "@/lib/cx";
-
-type Variant = "primary" | "secondary" | "ghost";
-type Size = "md" | "lg";
 
 const base =
   "inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors duration-200 whitespace-nowrap";
 
-const variants: Record<Variant, string> = {
+const variants = {
   primary: "bg-accent text-background hover:bg-foreground",
   secondary:
     "border border-foreground/25 text-foreground hover:border-accent/70 hover:text-accent",
   ghost: "text-foreground/75 hover:text-accent",
-};
+} as const;
 
-const sizes: Record<Size, string> = {
+const sizes = {
   md: "h-11 px-5 text-sm",
   lg: "h-12 px-6 text-[0.95rem]",
-};
+} as const;
+
+type Variant = keyof typeof variants;
+type Size = keyof typeof sizes;
 
 interface SharedProps {
   variant?: Variant;
@@ -30,12 +30,8 @@ interface SharedProps {
 type LinkButtonProps = SharedProps & {
   href: string;
   external?: boolean;
-} & Omit<
-    AnchorHTMLAttributes<HTMLAnchorElement>,
-    "href" | "className" | "children"
-  >;
+} & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "className" | "children">;
 
-/** Renders a link that is styled as the primary action control. */
 export function ButtonLink({
   href,
   external = false,
@@ -68,7 +64,6 @@ export function ButtonLink({
   );
 }
 
-/** Native button, kept for interactions that are not navigation. */
 export function Button({
   variant = "primary",
   size = "md",

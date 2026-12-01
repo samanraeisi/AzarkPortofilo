@@ -24,7 +24,7 @@ export function CollaborationSection({
         className="ambient-glow pointer-events-none absolute inset-x-0 bottom-0 h-72 opacity-40"
       />
       <Container className="relative">
-        <div className="grid gap-10 rounded-[var(--radius-card)] border border-foreground/10 bg-surface-deep/50 p-7 sm:p-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16 lg:p-12">
+        <div className="grid gap-10 border-y border-foreground/15 py-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16 lg:py-12">
           <div className="flex flex-col gap-5">
             <p className="flex items-center gap-3 text-[0.7rem] font-medium tracking-[0.24em] text-accent uppercase">
               <span aria-hidden="true" className="h-px w-7 bg-accent/60" />
@@ -41,7 +41,7 @@ export function CollaborationSection({
             </p>
           </div>
 
-          <div className="flex flex-col gap-4 rounded-[calc(var(--radius-card)-0.35rem)] border border-foreground/10 bg-background/60 p-6">
+          <div className="flex flex-col gap-4 border-s border-accent/25 ps-6">
             {hasEmail ? (
               <>
                 <p className="text-[0.7rem] font-medium tracking-[0.2em] text-foreground/45 uppercase">

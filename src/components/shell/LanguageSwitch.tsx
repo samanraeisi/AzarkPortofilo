@@ -12,11 +12,9 @@ import { getAlternatePath } from "@/lib/routes";
  */
 export function LanguageSwitch({
   locale,
-  label,
   ariaLabel,
 }: {
   locale: Locale;
-  label: string;
   ariaLabel: string;
 }) {
   const pathname = usePathname() ?? `/${locale}`;
@@ -30,10 +28,9 @@ export function LanguageSwitch({
       hrefLang={target}
       dir={target === "fa" ? "rtl" : "ltr"}
       aria-label={`${ariaLabel}: ${LOCALE_LABEL[target]}`}
-      className="inline-flex h-10 items-center gap-2 rounded-full border border-foreground/15 px-3.5 text-sm text-foreground/75 transition-colors hover:border-accent/50 hover:text-accent"
+      className="header-locale inline-flex size-10 shrink-0 items-center justify-center rounded-xl text-foreground/75 transition-colors hover:bg-accent/5 hover:text-accent"
     >
       <GlobeIcon />
-      <span>{label}</span>
     </Link>
   );
 }

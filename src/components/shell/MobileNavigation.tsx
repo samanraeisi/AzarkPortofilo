@@ -2,7 +2,11 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { CloseIcon, MenuIcon } from "@/components/ui/icons";
+import {
+  ArrowUpRightIcon,
+  CloseIcon,
+  MenuIcon,
+} from "@/components/ui/icons";
 import type { NavItem } from "./nav";
 
 const FOCUSABLE = 'a[href], button:not([disabled])';
@@ -76,27 +80,41 @@ export function MobileNavigation({
         aria-controls="mobile-navigation"
         aria-label={open ? labels.close : labels.open}
         onClick={() => (open ? close() : setOpen(true))}
-        className="inline-flex size-10 items-center justify-center rounded-full border border-foreground/15 text-foreground/80 transition-colors hover:border-accent/50 hover:text-accent lg:hidden"
+        className="header-menu-trigger inline-flex size-10 items-center justify-center rounded-xl text-foreground/80 transition-colors hover:bg-accent/5 hover:text-accent"
       >
         {open ? <CloseIcon /> : <MenuIcon />}
       </button>
 
+      <button
+        type="button"
+        aria-label={labels.close}
+        aria-hidden={!open}
+        tabIndex={-1}
+        disabled={!open}
+        data-open={open}
+        onClick={close}
+        className="mobile-navigation-backdrop absolute inset-x-0 top-full z-20 h-[calc(100dvh-var(--az-header-height))] bg-background/35 backdrop-blur-[2px]"
+      />
+
       <div
         id="mobile-navigation"
         ref={panelRef}
-        hidden={!open}
-        className="fixed inset-x-0 top-[var(--az-header-height)] bottom-0 z-30 overflow-y-auto border-t border-foreground/10 bg-background lg:hidden"
+        aria-hidden={!open}
+        inert={!open}
+        data-open={open}
+        className="mobile-navigation-panel absolute inset-x-0 top-full z-30 h-[calc(100dvh-var(--az-header-height))] w-full border-t border-foreground/10 bg-background/95 shadow-[0_20px_50px_rgba(0,0,0,0.28)] backdrop-blur-xl"
       >
-        <nav aria-label={labels.nav} className="container-page py-4">
+        <nav aria-label={labels.nav} className="container-page py-3">
           <ul className="flex flex-col">
             {items.map((item) => (
               <li key={item.id}>
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="block border-b border-foreground/10 py-4 text-lg text-foreground/85 transition-colors hover:text-accent"
+                  className="mobile-nav-link flex items-center justify-between border-b border-foreground/10 px-3 py-2 text-sm font-medium text-foreground/85 hover:bg-accent/5 hover:text-accent"
                 >
                   {item.label}
+                  <ArrowUpRightIcon className="size-4 shrink-0 text-accent/55" />
                 </Link>
               </li>
             ))}

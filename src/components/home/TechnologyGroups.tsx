@@ -13,23 +13,28 @@ export function TechnologyGroups({ t }: { t: Dictionary }) {
           intro={t.technologies.intro}
         />
 
-        <div className="mt-12 grid gap-4 md:grid-cols-3">
-          {t.technologies.groups.map((group) => (
+        <div className="mt-12 border-t border-foreground/15">
+          {t.technologies.groups.map((group, index) => (
             <div
               key={group.title}
-              className="flex flex-col gap-4 rounded-[var(--radius-card)] border border-foreground/10 bg-background p-6"
+              className="grid gap-4 border-b border-foreground/10 py-7 md:grid-cols-[3.5rem_0.75fr_1fr] md:items-start md:gap-6"
             >
-              <h3 className="text-sm font-semibold tracking-[0.02em] text-foreground">
-                {group.title}
-              </h3>
-              <p className="text-[0.8rem] leading-relaxed text-foreground/55">
-                {group.description}
-              </p>
-              <ul className="mt-auto flex flex-wrap gap-1.5 pt-2">
+              <span className="latin text-[0.65rem] font-medium tracking-[0.18em] text-accent/65">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div className="flex flex-col gap-2">
+                <h3 className="text-sm font-semibold tracking-[0.02em] text-foreground">
+                  {group.title}
+                </h3>
+                <p className="text-[0.8rem] leading-relaxed text-foreground/55">
+                  {group.description}
+                </p>
+              </div>
+              <ul className="flex flex-wrap gap-x-5 gap-y-2 md:justify-end">
                 {group.items.map((item) => (
                   <li
                     key={item}
-                    className="rounded-md border border-foreground/12 bg-foreground/[0.04] px-2 py-1 text-[0.72rem] text-foreground/70"
+                    className="text-[0.78rem] font-medium text-foreground/75 after:mx-2.5 after:text-accent/25 after:content-['/'] last:after:content-none"
                   >
                     {item}
                   </li>

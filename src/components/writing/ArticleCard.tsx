@@ -24,35 +24,35 @@ export function ArticleCard({
   const href = localePath(locale, `writing/${article.slug}`);
 
   return (
-    <li className="flex flex-col gap-3 rounded-[var(--radius-card)] border border-foreground/10 bg-surface-deep/40 p-6 transition-colors hover:border-foreground/20">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.72rem] text-foreground/45">
-        <span className="text-accent/80">{article.topic}</span>
-        <time dateTime={article.publishedAt}>
-          {formatDate(article.publishedAt, locale)}
-        </time>
-        {article.readingTimeMinutes ? (
-          <span>
-            {article.readingTimeMinutes} {t.writing.readingTime}
-          </span>
-        ) : null}
-      </div>
-
-      <h3 className="text-lg font-semibold text-foreground">
-        <Link href={href} className="transition-colors hover:text-accent">
-          {article.title}
-        </Link>
-      </h3>
-
-      <p className="text-sm leading-relaxed text-foreground/65">
-        {article.excerpt}
-      </p>
-
+    <li className="group border-b border-foreground/10">
       <Link
         href={href}
-        className="mt-auto inline-flex items-center gap-2 self-start pt-1 text-sm font-medium text-accent transition-colors hover:text-foreground"
+        className="grid gap-4 py-7 transition-colors sm:grid-cols-[10rem_1fr_auto] sm:items-start sm:gap-6"
       >
-        {t.writing.readArticle}
-        <ArrowIcon />
+        <div className="flex flex-wrap gap-x-3 gap-y-1 text-[0.72rem] text-foreground/45">
+          <span className="text-accent/80">{article.topic}</span>
+          <time dateTime={article.publishedAt}>
+            {formatDate(article.publishedAt, locale)}
+          </time>
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <h3 className="text-xl font-semibold tracking-[-0.015em] text-foreground transition-colors group-hover:text-accent">
+            {article.title}
+          </h3>
+          <p className="max-w-2xl text-sm leading-relaxed text-foreground/65">
+            {article.excerpt}
+          </p>
+          {article.readingTimeMinutes ? (
+            <span className="text-[0.72rem] text-foreground/40">
+              {article.readingTimeMinutes} {t.writing.readingTime}
+            </span>
+          ) : null}
+        </div>
+
+        <span className="mt-1 inline-flex size-10 shrink-0 items-center justify-center border border-foreground/15 text-accent transition-[border-color,transform] group-hover:translate-x-1 group-hover:border-accent/50">
+          <ArrowIcon />
+        </span>
       </Link>
     </li>
   );

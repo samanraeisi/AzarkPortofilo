@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { getDictionary } from "@/content/locales";
 import { SiteFooter } from "@/components/shell/SiteFooter";
 import { SiteHeader } from "@/components/shell/SiteHeader";
+import { SiteBackground } from "@/components/shell/SiteBackground";
 import { fontVariables } from "@/lib/fonts";
 import {
   LOCALES,
@@ -40,17 +41,20 @@ export default async function LocaleLayout({
       className={`${fontVariables} h-full antialiased`}
     >
       <body className="flex min-h-dvh flex-col">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-50 focus:rounded-full focus:bg-accent focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-background"
-        >
-          {t.a11y.skipToContent}
-        </a>
-        <SiteHeader locale={locale} />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
-        <SiteFooter locale={locale} />
+        <SiteBackground />
+        <div className="relative z-10 flex min-h-dvh flex-col">
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-50 focus:rounded-full focus:bg-accent focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-background"
+          >
+            {t.a11y.skipToContent}
+          </a>
+          <SiteHeader locale={locale} />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <SiteFooter locale={locale} />
+        </div>
       </body>
     </html>
   );

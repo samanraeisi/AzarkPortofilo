@@ -23,24 +23,26 @@ export function CapabilitiesSection({
           intro={t.capabilities.intro}
         />
 
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2">
+        <ul className="mt-12 border-y border-foreground/15">
           {capabilities.map((capability, index) => (
             <li
               key={capability.id}
-              className="flex flex-col gap-3 rounded-[var(--radius-card)] border border-foreground/10 bg-surface-deep/40 p-6 transition-colors hover:border-foreground/20"
+              className="grid gap-3 border-b border-foreground/10 py-7 last:border-b-0 sm:grid-cols-[3.5rem_minmax(12rem,0.7fr)_1fr] sm:items-start sm:gap-6"
             >
-              <span className="latin text-[0.7rem] font-medium tracking-[0.2em] text-foreground/35">
+              <span className="latin text-[0.65rem] font-medium tracking-[0.18em] text-accent/65">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <h3 className="text-lg font-semibold text-foreground">
                 {capability.title[locale]}
               </h3>
-              <p className="text-sm leading-relaxed text-foreground/70">
-                {capability.description[locale]}
-              </p>
-              <p className="mt-auto border-t border-foreground/10 pt-3 text-[0.8rem] leading-relaxed text-foreground/50">
-                {capability.problemSolved[locale]}
-              </p>
+              <div className="grid gap-2">
+                <p className="text-sm leading-relaxed text-foreground/70">
+                  {capability.description[locale]}
+                </p>
+                <p className="text-[0.78rem] leading-relaxed text-foreground/45">
+                  {capability.problemSolved[locale]}
+                </p>
+              </div>
             </li>
           ))}
         </ul>

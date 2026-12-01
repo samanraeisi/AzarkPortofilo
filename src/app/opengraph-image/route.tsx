@@ -1,10 +1,8 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "AZARK — Build What You Envision.";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+const size = { width: 1200, height: 630 };
 
-export default function OpengraphImage() {
+export function GET() {
   return new ImageResponse(
     (
       <div
@@ -14,9 +12,9 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#071D16",
+          backgroundColor: "#0B0A12",
           padding: "72px",
-          color: "#D6F7E8",
+          color: "#F1EDFA",
           fontFamily: "sans-serif",
         }}
       >

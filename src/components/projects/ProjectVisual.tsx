@@ -22,8 +22,8 @@ export function ProjectVisual({
     >
       <defs>
         <linearGradient id={`az-pv-${variant}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#174D38" stopOpacity="0.9" />
-          <stop offset="100%" stopColor="#071D16" stopOpacity="0.95" />
+          <stop offset="0%" stopColor="#1c1928" stopOpacity="0.9" />
+          <stop offset="100%" stopColor="#0b0a12" stopOpacity="0.95" />
         </linearGradient>
       </defs>
       <rect width="480" height="300" fill={`url(#az-pv-${variant})`} />
@@ -145,7 +145,7 @@ function WorkflowShape() {
               cx="96"
               cy={y + 18}
               r="5"
-              fill="#071D16"
+              fill="#0b0a12"
               stroke={active ? "#5BE9B7" : "#D6F7E8"}
               strokeOpacity={active ? 0.9 : 0.3}
             />

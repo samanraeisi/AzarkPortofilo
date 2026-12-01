@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { SiteBackground } from "@/components/shell/SiteBackground";
 import { fontVariables } from "@/lib/fonts";
 import { SITE_URL } from "@/lib/site";
 import "../globals.css";
@@ -42,7 +43,10 @@ export const metadata: Metadata = {
 export default function LandingLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" dir="ltr" className={`${fontVariables} h-full antialiased`}>
-      <body className="flex min-h-dvh flex-col">{children}</body>
+      <body className="flex min-h-dvh flex-col">
+        <SiteBackground />
+        <div className="relative z-10 flex min-h-dvh flex-col">{children}</div>
+      </body>
     </html>
   );
 }

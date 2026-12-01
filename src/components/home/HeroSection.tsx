@@ -7,34 +7,34 @@ import { HeroVisual } from "./HeroVisual";
 
 export function HeroSection({ locale, t }: { locale: Locale; t: Dictionary }) {
   return (
-    <section id="top" className="relative overflow-hidden">
+    <section id="top" className="relative isolate overflow-hidden">
       <div
         aria-hidden="true"
-        className="ambient-glow pointer-events-none absolute inset-x-0 -top-40 h-[34rem] opacity-40"
+        className="ambient-glow pointer-events-none absolute inset-x-0 -top-40 h-[34rem] opacity-25"
       />
-      <Container className="relative grid gap-12 pt-14 pb-16 sm:pt-20 sm:pb-20 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-16 lg:pt-24 lg:pb-28">
-        <div className="hero-reveal flex flex-col gap-6">
-          <p className="flex items-center gap-3 text-[0.7rem] font-medium tracking-[0.24em] text-accent uppercase">
-            <span aria-hidden="true" className="h-px w-7 bg-accent/60" />
+      <Container className="relative grid min-w-0 gap-10 pt-10 pb-14 sm:pt-20 sm:pb-20 lg:grid-cols-[1.12fr_0.88fr] lg:items-end lg:gap-12 lg:pt-20 lg:pb-24">
+        <div className="hero-reveal flex min-w-0 w-full max-w-[42rem] flex-col gap-6 sm:border-s sm:border-accent/25 sm:ps-7 lg:ps-8">
+          <p className="flex items-center gap-3 text-[0.7rem] font-medium tracking-[0.24em] text-complement uppercase">
+            <span aria-hidden="true" className="h-px w-7 bg-complement/70" />
             {t.hero.eyebrow}
           </p>
 
-          <h1 className="text-balance text-[clamp(2.35rem,6.4vw,4.35rem)] leading-[1.04] font-semibold tracking-[-0.035em] text-foreground">
-            <span className="mb-3 block text-[0.72rem] font-medium tracking-[0.46em] text-foreground/50 uppercase">
+          <h1 className="w-full max-w-full text-balance break-words text-[clamp(2.15rem,8.5vw,5rem)] leading-[1.12] font-semibold tracking-[-0.025em] text-foreground rtl:text-right ltr:text-left sm:text-[clamp(3rem,6vw,5rem)] sm:leading-[1.02]">
+            <span className="mb-4 block text-[0.68rem] font-medium tracking-[0.44em] text-foreground/45 uppercase">
               AZARK
             </span>
             {t.hero.tagline}
           </h1>
 
-          <p className="text-pretty text-[0.95rem] leading-relaxed font-medium text-accent/90 sm:text-base">
+          <p className="w-full max-w-xl text-pretty text-[0.82rem] leading-relaxed font-medium text-accent/90 rtl:text-right ltr:text-left sm:text-base">
             {t.hero.role}
           </p>
 
-          <p className="max-w-xl text-pretty text-base leading-relaxed text-foreground/70 sm:text-[1.0625rem]">
+          <p className="w-full max-w-xl text-pretty text-sm leading-[1.85] text-foreground/70 rtl:text-right ltr:text-left sm:text-[1.0625rem]">
             {t.hero.intro}
           </p>
 
-          <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-1 flex w-full flex-col gap-3 sm:mt-2 sm:flex-row sm:items-center">
             <ButtonLink
               href={localeAnchor(locale, "projects")}
               size="lg"

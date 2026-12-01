@@ -24,15 +24,19 @@ export function SelectedProjects({
           intro={t.projects.intro}
         />
 
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
+        <div className="mt-12 grid gap-x-5 gap-y-8 md:grid-cols-12">
           {projects.map((project) => (
-            <ProjectCard
+            <div
               key={project.slug}
-              project={project}
-              locale={locale}
-              t={t}
-              featured={project.featured}
-            />
+              className={project.featured ? "md:col-span-12" : "md:col-span-6"}
+            >
+              <ProjectCard
+                project={project}
+                locale={locale}
+                t={t}
+                featured={project.featured}
+              />
+            </div>
           ))}
         </div>
       </Container>

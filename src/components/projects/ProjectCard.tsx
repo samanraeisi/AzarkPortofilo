@@ -26,14 +26,16 @@ export function ProjectCard({
     <Card
       as="article"
       className={cx(
-        "flex flex-col overflow-hidden transition-colors hover:border-foreground/20",
-        featured && "md:col-span-2",
+        "flex h-full flex-col overflow-hidden rounded-[0.5rem] border-foreground/15 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-accent/35",
+        featured && "md:grid md:min-h-[26rem] md:grid-cols-[1.12fr_0.88fr]",
       )}
     >
       <div
         className={cx(
           "relative overflow-hidden border-b border-foreground/10",
-          featured ? "aspect-[16/7]" : "aspect-[16/9]",
+          featured
+            ? "aspect-[16/10] md:aspect-auto md:border-b-0 md:border-e"
+            : "aspect-[16/9]",
         )}
       >
         <ProjectVisual variant={visual} />

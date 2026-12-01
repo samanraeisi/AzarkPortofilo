@@ -12,25 +12,30 @@ export function MindsetSection({ t }: { t: Dictionary }) {
             eyebrow={t.mindset.eyebrow}
             title={t.mindset.heading}
           />
-          <div className="flex flex-col gap-8 lg:pt-14">
-            <p className="text-pretty text-base leading-relaxed text-foreground/75 sm:text-[1.0625rem]">
+          <div className="flex flex-col border-t border-foreground/15 lg:pt-0">
+            <p className="max-w-xl border-b border-foreground/10 py-7 text-pretty text-base leading-[1.9] text-foreground/75 sm:text-[1.0625rem]">
               {t.mindset.body}
             </p>
-            <ul className="grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-foreground/10 bg-foreground/10 sm:grid-cols-3">
-              {t.mindset.principles.map((principle) => (
+            <ol className="divide-y divide-foreground/10">
+              {t.mindset.principles.map((principle, index) => (
                 <li
                   key={principle.title}
-                  className="flex flex-col gap-2 bg-background p-5"
+                  className="grid grid-cols-[2.25rem_1fr] gap-4 py-5"
                 >
-                  <span className="text-sm font-semibold text-foreground">
-                    {principle.title}
+                  <span className="latin pt-0.5 text-[0.65rem] font-medium tracking-[0.16em] text-accent/70">
+                    {String(index + 1).padStart(2, "0")}
                   </span>
-                  <span className="text-[0.8rem] leading-relaxed text-foreground/60">
-                    {principle.body}
-                  </span>
+                  <div className="flex flex-col gap-1.5">
+                    <span className="text-sm font-semibold text-foreground">
+                      {principle.title}
+                    </span>
+                    <span className="max-w-lg text-[0.8rem] leading-relaxed text-foreground/60">
+                      {principle.body}
+                    </span>
+                  </div>
                 </li>
               ))}
-            </ul>
+            </ol>
           </div>
         </div>
       </Container>

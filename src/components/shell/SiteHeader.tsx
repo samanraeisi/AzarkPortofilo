@@ -11,43 +11,27 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const items = buildNavItems(locale, t);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-foreground/10 bg-background/85 backdrop-blur-md">
-      <Container className="flex h-[var(--az-header-height)] items-center justify-between gap-4">
+    <header className="site-header sticky top-0 z-40 border-b border-foreground/10 backdrop-blur-xl">
+      <Container className="site-header__inner flex h-[var(--az-header-height)] min-w-0 items-center justify-between gap-2 sm:gap-4">
         <Link
           href={localePath(locale)}
           aria-label={`AZARK — ${t.nav.home}`}
-          className="group flex shrink-0 items-center gap-2.5"
+          className="header-brand group flex shrink-0 items-center gap-2.5"
         >
           <span
             aria-hidden="true"
-            className="grid size-7 place-items-center rounded-[0.55rem] border border-accent/40 transition-colors group-hover:border-accent/80"
+            className="header-brand__mark relative grid size-9 place-items-center rounded-xl border border-accent/40 bg-accent/5 transition-colors group-hover:border-accent/80 group-hover:bg-accent/10"
           >
-            <span className="size-1.5 rounded-full bg-accent" />
+            <span className="size-2 rounded-full bg-accent shadow-[0_0_14px_color-mix(in_srgb,var(--color-accent)_60%,transparent)]" />
           </span>
-          <span className="text-[0.95rem] font-semibold tracking-[0.32em] text-foreground">
+          <span className="text-[0.95rem] font-semibold text-foreground">
             AZARK
           </span>
         </Link>
 
-        <nav
-          aria-label={t.a11y.primaryNav}
-          className="hidden items-center gap-0.5 lg:flex"
-        >
-          {items.map((item) => (
-            <Link
-              key={item.id}
-              href={item.href}
-              className="rounded-full px-3 py-2 text-sm text-foreground/70 transition-colors hover:bg-foreground/5 hover:text-foreground"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="header-controls flex min-w-0 shrink-0 items-center gap-2">
           <LanguageSwitch
             locale={locale}
-            label={t.switchLabel}
             ariaLabel={t.a11y.languageSwitch}
           />
           <MobileNavigation

@@ -29,7 +29,7 @@ export function WritingPreview({
           {articles.length === 0 ? (
             <EmptyState title={t.writing.emptyTitle} body={t.writing.emptyBody} />
           ) : (
-            <ul className="grid gap-4 sm:grid-cols-2">
+            <ul className="border-t border-foreground/15">
               {articles.map((article) => (
                 <ArticleCard
                   key={article.slug}

@@ -13,31 +13,25 @@ export function ThinkDesignBuild({ t }: { t: Dictionary }) {
           intro={t.process.intro}
         />
 
-        <ol className="mt-12 grid gap-5 md:grid-cols-3 md:gap-4">
-          {t.process.steps.map((step) => (
+        <ol className="relative mt-14 grid gap-0 md:grid-cols-3">
+          <span aria-hidden="true" className="absolute top-5 start-0 hidden h-px w-full bg-gradient-to-r from-accent/50 via-foreground/15 to-foreground/15 md:block" />
+          {t.process.steps.map((step, index) => (
             <li
               key={step.index}
-              className="group relative flex flex-col gap-4 overflow-hidden rounded-[var(--radius-card)] border border-foreground/10 bg-surface-deep/50 p-6 transition-colors hover:border-accent/30"
+              className="group relative border-t border-foreground/15 py-7 md:border-t-0 md:px-6 md:py-0 md:pe-8"
             >
-              <span
-                aria-hidden="true"
-                className="absolute -top-6 end-4 text-[5rem] leading-none font-semibold text-foreground/[0.045]"
-              >
+              <span className="relative mb-6 grid size-10 place-items-center rounded-full border border-accent/35 bg-background text-[0.65rem] font-medium text-accent transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-background">
                 {step.index}
               </span>
-              <span className="text-[0.7rem] font-medium tracking-[0.24em] text-accent/80 uppercase">
-                {step.index}
-              </span>
-              <h3 className="text-xl font-semibold text-foreground">
+              <h3 className="text-2xl font-semibold tracking-[-0.02em] text-foreground">
                 {step.title}
               </h3>
-              <p className="text-pretty text-sm leading-relaxed text-foreground/70">
+              <p className="mt-3 max-w-sm text-pretty text-sm leading-relaxed text-foreground/65">
                 {step.body}
               </p>
-              <span
-                aria-hidden="true"
-                className="mt-auto h-px w-full bg-gradient-to-r from-accent/40 via-accent/10 to-transparent"
-              />
+              {index < t.process.steps.length - 1 ? (
+                <span aria-hidden="true" className="absolute top-5 end-0 hidden size-1.5 rounded-full bg-accent/70 md:block" />
+              ) : null}
             </li>
           ))}
         </ol>
