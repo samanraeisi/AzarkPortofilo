@@ -289,8 +289,11 @@ class MorphEngine {
   private textures: Texture[];
   private sizes: [number, number][];
   private resizeObserver: ResizeObserver;
+  private intersectionObserver: IntersectionObserver;
+  private visible = true;
   private raf = 0;
   private boundLoop: (t: number) => void;
+  private boundVisibilityChange: () => void;
   private boundContextLost: (e: Event) => void;
 
   constructor(container: HTMLElement, config: EngineConfig) {
@@ -346,6 +349,8 @@ class MorphEngine {
     this.mesh = new Mesh(this.gl, { geometry: this.geometry, program: this.program });
 
     this.boundContextLost = this.onContextLost.bind(this);
+    this.boundVisibilityChange = this.onVisibilityChange.bind(this);
+    this.boundLoop = this.loop.bind(this);
     this.canvas.addEventListener('webglcontextlost', this.boundContextLost, false);
 
     this.resizeObserver = new ResizeObserver(() => this.resize());
@@ -354,7 +359,17 @@ class MorphEngine {
 
     this.loadTextures();
 
-    this.boundLoop = this.loop.bind(this);
+    this.intersectionObserver = new IntersectionObserver(entries => {
+      this.visible = entries.some(entry => entry.isIntersecting);
+      if (this.visible && !this.raf && !document.hidden) {
+        this.raf = requestAnimationFrame(this.boundLoop);
+      } else if (!this.visible && this.raf) {
+        cancelAnimationFrame(this.raf);
+        this.raf = 0;
+      }
+    });
+    this.intersectionObserver.observe(container);
+    document.addEventListener('visibilitychange', this.boundVisibilityChange);
     this.raf = requestAnimationFrame(this.boundLoop);
   }
 
@@ -397,10 +412,21 @@ class MorphEngine {
   }
 
   private loop(t: number): void {
+    this.raf = 0;
+    if (!this.visible || document.hidden) return;
     this.program.uniforms.uTime.value = t * 0.001;
     if (!this.dragging && !this.animating) this.syncOptions();
     this.renderer.render({ scene: this.mesh });
-    this.raf = requestAnimationFrame(this.boundLoop);
+    if (this.visible && !document.hidden) this.raf = requestAnimationFrame(this.boundLoop);
+  }
+
+  private onVisibilityChange(): void {
+    if (document.hidden) {
+      cancelAnimationFrame(this.raf);
+      this.raf = 0;
+    } else if (this.visible && !this.raf) {
+      this.raf = requestAnimationFrame(this.boundLoop);
+    }
   }
 
   private wrap(i: number): number {
@@ -531,12 +557,15 @@ class MorphEngine {
   private onContextLost(e: Event): void {
     e.preventDefault();
     cancelAnimationFrame(this.raf);
+    this.raf = 0;
   }
 
   destroy(): void {
     cancelAnimationFrame(this.raf);
     if (this.tween) this.tween.kill();
     this.resizeObserver.disconnect();
+    this.intersectionObserver.disconnect();
+    document.removeEventListener('visibilitychange', this.boundVisibilityChange);
     this.canvas.removeEventListener('webglcontextlost', this.boundContextLost);
     this.textures.forEach(tex => {
       if (tex && tex.texture) this.gl.deleteTexture(tex.texture);

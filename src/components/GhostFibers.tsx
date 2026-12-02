@@ -791,6 +791,8 @@ const GhostFibers = ({
     let last = 0;
     let visible = true;
     let alive = true;
+    let scrolling = false;
+    let scrollTimer = 0;
 
     const toRgb = (value: string, fallback: number[]): number[] => {
       if (!probeContext || !value) return fallback;
@@ -1039,6 +1041,10 @@ const GhostFibers = ({
     const frame = (now: number) => {
       raf = 0;
       if (!alive || !visible || document.hidden) return;
+      if (scrolling) {
+        last = 0;
+        return;
+      }
       const s = settingsRef.current;
       const elapsed = last ? (now - last) / 1000 : 1 / 60;
       const dt = Math.min(0.05, elapsed);
@@ -1098,6 +1104,20 @@ const GhostFibers = ({
       if (!raf && alive && visible && !document.hidden) raf = requestAnimationFrame(frame);
     };
 
+    const onScroll = () => {
+      scrolling = true;
+      if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+      window.clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(() => {
+        scrolling = false;
+        last = 0;
+        wake();
+      }, 140);
+    };
+
     const onPointerMove = (event: PointerEvent) => {
       const rect = container.getBoundingClientRect();
       const x = event.clientX - rect.left;
@@ -1145,6 +1165,7 @@ const GhostFibers = ({
       }
     });
     intersection.observe(container);
+    window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('pointerdown', onPointerDown);
     document.documentElement.addEventListener('pointerleave', onPointerLeave);
@@ -1160,9 +1181,11 @@ const GhostFibers = ({
     return () => {
       alive = false;
       cancelAnimationFrame(raf);
+      window.clearTimeout(scrollTimer);
       wakeRef.current = null;
       resizeObserver.disconnect();
       intersection.disconnect();
+      window.removeEventListener('scroll', onScroll);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerdown', onPointerDown);
       document.documentElement.removeEventListener('pointerleave', onPointerLeave);
