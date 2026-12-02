@@ -23,8 +23,8 @@ export function ArticleLayout({
 }) {
   return (
     <article className="pb-20">
-      <header className="border-b border-foreground/10 py-12 sm:py-16">
-        <div className="mx-auto w-full max-w-3xl px-5 sm:px-8">
+      <header className="border-y border-foreground/10 bg-surface-deep/45 py-14 sm:py-20">
+        <div className="mx-auto w-full max-w-4xl px-5 sm:px-8">
           <Link
             href={localePath(locale, "#writing")}
             className="inline-flex items-center gap-2 text-xs text-foreground/50 transition-colors hover:text-accent"
@@ -37,7 +37,7 @@ export function ArticleLayout({
             {article.topic}
           </p>
 
-          <h1 className="mt-4 text-balance text-3xl leading-[1.12] font-semibold tracking-[-0.025em] text-foreground sm:text-4xl lg:text-[2.85rem]">
+          <h1 className="mt-4 text-balance text-4xl leading-[1.08] font-semibold tracking-[-0.025em] text-foreground sm:text-5xl lg:text-6xl">
             {article.title}
           </h1>
 
@@ -45,7 +45,7 @@ export function ArticleLayout({
             {article.excerpt}
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-foreground/45">
+          <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-foreground/10 pt-5 text-xs text-foreground/45">
             <span>{t.writing.byAuthor}</span>
             <span aria-hidden="true">·</span>
             <time dateTime={article.publishedAt}>

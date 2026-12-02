@@ -15,7 +15,7 @@ export function SelectedProjects({
   projects: Project[];
 }) {
   return (
-    <SectionShell id="projects" labelledBy="projects-heading">
+    <SectionShell id="projects" labelledBy="projects-heading" tone="band">
       <Container>
         <SectionHeading
           id="projects-heading"

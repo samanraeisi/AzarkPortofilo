@@ -17,7 +17,7 @@ export function CollaborationSection({
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative overflow-hidden border-t border-foreground/10 py-16 sm:py-24 lg:py-28"
+      className="relative overflow-hidden border-t border-foreground/10 bg-surface-deep/45 py-16 sm:py-24 lg:py-28"
     >
       <div
         aria-hidden="true"

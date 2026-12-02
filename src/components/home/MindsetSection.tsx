@@ -4,7 +4,7 @@ import { SectionHeading, SectionShell } from "@/components/ui/SectionHeading";
 
 export function MindsetSection({ t }: { t: Dictionary }) {
   return (
-    <SectionShell id="mindset" labelledBy="mindset-heading">
+    <SectionShell id="mindset" labelledBy="mindset-heading" tone="band">
       <Container>
         <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
           <SectionHeading

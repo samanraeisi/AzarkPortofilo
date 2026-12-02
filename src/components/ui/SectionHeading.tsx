@@ -49,12 +49,14 @@ export function SectionShell({
   children,
   className,
   bordered = true,
+  tone = "plain",
 }: {
   id: string;
   labelledBy?: string;
   children: ReactNode;
   className?: string;
   bordered?: boolean;
+  tone?: "plain" | "band";
 }) {
   return (
     <section
@@ -63,6 +65,7 @@ export function SectionShell({
       className={cx(
         "py-16 sm:py-24 lg:py-28",
         bordered && "border-t border-foreground/10",
+        tone === "band" && "bg-surface-deep/45",
         className,
       )}
     >

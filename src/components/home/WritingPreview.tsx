@@ -16,7 +16,7 @@ export function WritingPreview({
   articles: Article[];
 }) {
   return (
-    <SectionShell id="writing" labelledBy="writing-heading">
+    <SectionShell id="writing" labelledBy="writing-heading" tone="band">
       <Container>
         <SectionHeading
           id="writing-heading"

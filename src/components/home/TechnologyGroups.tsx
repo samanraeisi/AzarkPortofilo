@@ -4,7 +4,7 @@ import { SectionHeading, SectionShell } from "@/components/ui/SectionHeading";
 
 export function TechnologyGroups({ t }: { t: Dictionary }) {
   return (
-    <SectionShell id="technologies" labelledBy="technologies-heading">
+    <SectionShell id="technologies" labelledBy="technologies-heading" tone="band">
       <Container>
         <SectionHeading
           id="technologies-heading"

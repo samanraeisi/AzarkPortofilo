@@ -27,7 +27,8 @@ export function ProjectCard({
       as="article"
       className={cx(
         "flex h-full flex-col overflow-hidden rounded-[0.5rem] border-foreground/15 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-accent/35",
-        featured && "md:grid md:min-h-[26rem] md:grid-cols-[1.12fr_0.88fr]",
+        featured &&
+          "border-accent/25 bg-surface-deep/85 md:grid md:min-h-[29rem] md:grid-cols-[0.92fr_1.08fr]",
       )}
     >
       <div
@@ -61,7 +62,12 @@ export function ProjectCard({
         </div>
 
         <div className="flex flex-col gap-2">
-          <h3 className="text-xl font-semibold tracking-[-0.01em] sm:text-2xl">
+            <h3
+              className={cx(
+                "font-semibold tracking-[-0.01em]",
+                featured ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl",
+              )}
+            >
             <Link
               href={href}
               className="text-foreground transition-colors hover:text-accent"
@@ -72,7 +78,12 @@ export function ProjectCard({
           <p className="text-sm text-foreground/55">{project.category[locale]}</p>
         </div>
 
-        <p className="text-pretty text-sm leading-relaxed text-foreground/70">
+        <p
+          className={cx(
+            "text-pretty leading-relaxed text-foreground/70",
+            featured ? "text-base sm:text-lg" : "text-sm",
+          )}
+        >
           {project.summary[locale]}
         </p>
 

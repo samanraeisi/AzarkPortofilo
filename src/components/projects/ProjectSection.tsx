@@ -20,12 +20,13 @@ export function ProjectSection({
   return (
     <section
       aria-labelledby={headingId}
-      className="grid gap-4 border-t border-foreground/10 py-10 first:border-t-0 first:pt-0 md:grid-cols-[0.36fr_1fr] md:gap-10"
+      className="grid gap-5 border-t border-foreground/10 py-10 first:border-t-0 first:pt-0 md:grid-cols-[minmax(12rem,0.42fr)_minmax(0,1fr)] md:gap-12"
     >
       <h2
         id={headingId}
-        className="text-[0.72rem] font-medium tracking-[0.2em] text-accent/80 uppercase md:pt-1"
+        className="flex items-start gap-3 text-sm font-semibold leading-relaxed text-accent md:pt-1"
       >
+        <span aria-hidden="true" className="mt-[0.65em] h-px w-5 shrink-0 bg-accent/65" />
         {title}
       </h2>
       <div className="flex flex-col gap-4">

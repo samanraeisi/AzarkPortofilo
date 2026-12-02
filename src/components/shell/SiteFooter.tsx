@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { getDictionary } from "@/content/locales";
 import { Container } from "@/components/ui/Container";
+import { cx } from "@/lib/cx";
 import { withBasePath } from "@/lib/base-path";
 import { localePath, type Locale } from "@/lib/locale";
 import { buildNavItems } from "./nav";
@@ -54,12 +55,17 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           </nav>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-foreground/10 pt-6 text-xs text-foreground/45 sm:flex-row sm:items-center sm:justify-between">
+        <div
+          className={cx(
+            "mt-12 flex flex-row items-center justify-between gap-2 border-t border-foreground/10 pt-6 text-xs text-foreground/45",
+            locale === "fa" ? "flex-row-reverse" : "flex-row",
+          )}
+        >
           <a
             href="https://alito.ir/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-7 items-center gap-1.5 self-start rounded border border-foreground/15 bg-[#f0fff8] px-2 text-[0.68rem] font-medium text-[#171717] shadow-sm transition-colors hover:bg-white sm:self-auto"
+            className="inline-flex h-7 items-center gap-1.5 rounded border border-foreground/15 bg-[#f0fff8] px-2 text-[0.68rem] font-medium text-[#171717] shadow-sm transition-colors hover:bg-white"
           >
             <Image
               src={withBasePath("/Des/Monochrome%20Stencil%20Portrait.png")}
@@ -72,7 +78,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           </a>
           <a
             href="#main-content"
-            className="self-start transition-colors hover:text-accent sm:self-auto"
+            className="shrink-0 transition-colors hover:text-accent"
           >
             {t.footer.backToTop}
           </a>
