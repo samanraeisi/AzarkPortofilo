@@ -16,6 +16,7 @@ export function HeroVisual({ label }: { label: string }) {
         src="/img/Split-Face%20Cybernetic%20Portrait.png"
         alt={label}
         fill
+        loading="eager"
         sizes="(min-width: 64rem) 29rem, (min-width: 40rem) 24rem, 86vw"
         className="object-contain object-top drop-shadow-[0_1rem_3rem_rgba(6,182,212,0.12)]"
       />
