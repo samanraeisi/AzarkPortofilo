@@ -132,6 +132,11 @@ const en = {
     heading: "Capabilities",
     intro:
       "Where the work usually sits: understanding a system, shaping its structure, and building the parts that make it real.",
+    previousStep: "Back",
+    nextStep: "Continue",
+    finish: "Finish",
+    stepLabel: "Step",
+    completed: "You’ve reached the end of these capability areas.",
     note: "These are areas of practice rather than packaged services with fixed scope or promised outcomes.",
   },
   technologies: {
