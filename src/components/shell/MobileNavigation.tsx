@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowUpRightIcon,
   CloseIcon,
@@ -19,6 +20,7 @@ export function MobileNavigation({
   labels: { open: string; close: string; nav: string };
 }) {
   const [open, setOpen] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -28,10 +30,21 @@ export function MobileNavigation({
   }, []);
 
   useEffect(() => {
+    const desktopBreakpoint = window.matchMedia("(min-width: 64.5rem)");
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false);
+    };
+
+    desktopBreakpoint.addEventListener("change", closeOnDesktop);
+    return () =>
+      desktopBreakpoint.removeEventListener("change", closeOnDesktop);
+  }, []);
+
+  useEffect(() => {
     if (!open) return;
 
     const panel = panelRef.current;
-    panel?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
+    panel?.querySelector<HTMLElement>(FOCUSABLE)?.focus({ preventScroll: true });
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -62,12 +75,22 @@ export function MobileNavigation({
 
     document.addEventListener("keydown", onKeyDown);
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const preventBackgroundScroll = (event: WheelEvent | TouchEvent) => {
+      if (event.target instanceof Node && panel?.contains(event.target)) return;
+      event.preventDefault();
+    };
+
+    document.addEventListener("wheel", preventBackgroundScroll, {
+      passive: false,
+    });
+    document.addEventListener("touchmove", preventBackgroundScroll, {
+      passive: false,
+    });
 
     return () => {
       document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("wheel", preventBackgroundScroll);
+      document.removeEventListener("touchmove", preventBackgroundScroll);
     };
   }, [open, close]);
 
@@ -80,7 +103,7 @@ export function MobileNavigation({
         aria-controls="mobile-navigation"
         aria-label={open ? labels.close : labels.open}
         onClick={() => (open ? close() : setOpen(true))}
-        className="header-menu-trigger inline-flex size-10 items-center justify-center rounded-xl text-foreground/80 transition-colors hover:bg-accent/5 hover:text-accent"
+        className="header-menu-trigger size-10 items-center justify-center rounded-xl text-foreground/80 transition-colors hover:bg-accent/5 hover:text-accent"
       >
         {open ? <CloseIcon /> : <MenuIcon />}
       </button>
@@ -96,13 +119,21 @@ export function MobileNavigation({
         className="mobile-navigation-backdrop absolute inset-x-0 top-full z-20 h-[calc(100dvh-var(--az-header-height))] bg-background/35 backdrop-blur-[2px]"
       />
 
-      <div
+      <motion.div
         id="mobile-navigation"
         ref={panelRef}
         aria-hidden={!open}
         inert={!open}
         data-open={open}
         className="mobile-navigation-panel absolute inset-x-0 top-full z-30 h-[calc(100dvh-var(--az-header-height))] w-full border-t border-foreground/10 bg-background/95 shadow-[0_20px_50px_rgba(0,0,0,0.28)] backdrop-blur-xl"
+        initial={false}
+        animate={open ? { opacity: 1, y: 0 } : { opacity: 0, y: -18 }}
+        transition={
+          shouldReduceMotion
+            ? { duration: 0 }
+            : { type: "spring", stiffness: 440, damping: 38, mass: 0.8 }
+        }
+        style={{ pointerEvents: open ? "auto" : "none" }}
       >
         <nav aria-label={labels.nav} className="container-page py-3">
           <ul className="flex flex-col">
@@ -120,7 +151,7 @@ export function MobileNavigation({
             ))}
           </ul>
         </nav>
-      </div>
+      </motion.div>
     </>
   );
 }

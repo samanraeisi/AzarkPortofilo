@@ -1,8 +1,10 @@
 import Link from "next/link";
+import Image from "next/image";
 import { getDictionary } from "@/content/locales";
 import { Container } from "@/components/ui/Container";
 import { localePath, type Locale } from "@/lib/locale";
 import { LanguageSwitch } from "./LanguageSwitch";
+import { HeaderBrandLabel } from "./HeaderBrandLabel";
 import { MobileNavigation } from "./MobileNavigation";
 import { buildNavItems } from "./nav";
 
@@ -20,14 +22,33 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         >
           <span
             aria-hidden="true"
-            className="header-brand__mark relative grid size-9 place-items-center rounded-xl border border-accent/40 bg-accent/5 transition-colors group-hover:border-accent/80 group-hover:bg-accent/10"
+            className="grid size-9 place-items-center"
           >
-            <span className="size-2 rounded-full bg-accent shadow-[0_0_14px_color-mix(in_srgb,var(--color-accent)_60%,transparent)]" />
+            <Image
+              src="/logo/Futuristic%20White%20Angular%20Monogram.png"
+              alt=""
+              width={36}
+              height={36}
+              className="size-full object-contain"
+            />
           </span>
-          <span className="text-[0.95rem] font-semibold text-foreground">
-            AZARK
-          </span>
+          <HeaderBrandLabel />
         </Link>
+
+        <nav className="header-desktop-nav min-w-0 flex-1 items-center justify-center" aria-label={t.a11y.primaryNav}>
+          <ul className="flex items-center gap-1">
+            {items.map((item) => (
+              <li key={item.id}>
+                <Link
+                  href={item.href}
+                  className="header-nav-link inline-flex whitespace-nowrap px-2 py-2 text-[0.8125rem] font-medium text-foreground/75 hover:text-accent focus-visible:text-accent"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <div className="header-controls flex min-w-0 shrink-0 items-center gap-2">
           <LanguageSwitch
