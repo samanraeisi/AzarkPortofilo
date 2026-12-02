@@ -27,7 +27,7 @@ export const metadata: Metadata = {
       "Systems engineering, AI systems, software architecture and digital product development.",
     images: [
       {
-        url: `${SITE_URL}/opengraph-image`,
+        url: `${SITE_URL}/opengraph-image.png`,
         width: 1200,
         height: 630,
         alt: "AZARK — Build What You Envision.",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    images: [{ url: `${SITE_URL}/opengraph-image`, alt: "AZARK — Build What You Envision." }],
+    images: [{ url: `${SITE_URL}/opengraph-image.png`, alt: "AZARK — Build What You Envision." }],
   },
 };
 

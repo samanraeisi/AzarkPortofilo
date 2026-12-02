@@ -2,13 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDictionary } from "@/content/locales";
-import { PROJECT_SLUGS } from "@/content/projects";
 import { Container } from "@/components/ui/Container";
 import { ArrowIcon } from "@/components/ui/icons";
 import { ProjectEvidenceGallery } from "@/components/projects/ProjectEvidenceGallery";
 import { ProjectHero } from "@/components/projects/ProjectHero";
 import { ProjectSection } from "@/components/projects/ProjectSection";
-import { getProject, getRelatedProjects } from "@/lib/content";
+import { getProject, getProjects, getRelatedProjects } from "@/lib/content";
 import { LOCALES, isLocale, localePath, type Locale } from "@/lib/locale";
 import { buildPageMetadata } from "@/lib/metadata";
 
@@ -16,9 +15,11 @@ type PageParams = { params: Promise<{ locale: string; slug: string }> };
 
 export function generateStaticParams() {
   return LOCALES.flatMap((locale) =>
-    PROJECT_SLUGS.map((slug) => ({ locale, slug })),
+    getProjects().map((project) => ({ locale, slug: project.slug })),
   );
 }
+
+export const dynamicParams = false;
 
 export async function generateMetadata({
   params,

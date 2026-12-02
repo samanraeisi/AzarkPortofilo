@@ -1,6 +1,8 @@
 import Link from "next/link";
+import Image from "next/image";
 import { getDictionary } from "@/content/locales";
 import { Container } from "@/components/ui/Container";
+import { withBasePath } from "@/lib/base-path";
 import { localePath, type Locale } from "@/lib/locale";
 import { buildNavItems } from "./nav";
 
@@ -17,12 +19,13 @@ export function SiteFooter({ locale }: { locale: Locale }) {
               href={localePath(locale)}
               className="flex items-center gap-2.5 self-start"
             >
-              <span
-                aria-hidden="true"
-                className="grid size-7 place-items-center rounded-[0.55rem] border border-accent/40"
-              >
-                <span className="size-1.5 rounded-full bg-accent" />
-              </span>
+              <Image
+                src={withBasePath("/logo/Futuristic%20White%20Angular%20Monogram.png")}
+                alt=""
+                width={28}
+                height={28}
+                className="size-7 object-contain"
+              />
               <span className="text-[0.95rem] font-semibold tracking-[0.32em] text-foreground">
                 AZARK
               </span>
@@ -52,7 +55,21 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-foreground/10 pt-6 text-xs text-foreground/45 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {t.footer.rights}</p>
+          <a
+            href="https://alito.ir/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-7 items-center gap-1.5 self-start rounded border border-foreground/15 bg-[#f0fff8] px-2 text-[0.68rem] font-medium text-[#171717] shadow-sm transition-colors hover:bg-white sm:self-auto"
+          >
+            <Image
+              src={withBasePath("/Des/Monochrome%20Stencil%20Portrait.png")}
+              alt=""
+              width={20}
+              height={20}
+              className="size-5 object-contain"
+            />
+            <span>design</span>
+          </a>
           <a
             href="#main-content"
             className="self-start transition-colors hover:text-accent sm:self-auto"

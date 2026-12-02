@@ -30,14 +30,42 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Configure deployment URL and base path
+        shell: bash
+        run: |
+          owner="${GITHUB_REPOSITORY%%/*}"
+          repository="${GITHUB_REPOSITORY#*/}"
+
+          if [[ -f public/CNAME ]]; then
+            domain="$(tr -d '[:space:]' < public/CNAME)"
+            site_url="https://${domain#https://}"
+            base_path=""
+          elif [[ "${repository,,}" == "${owner,,}.github.io" ]]; then
+            site_url="https://${owner}.github.io"
+            base_path=""
+          else
+            site_url="https://${owner}.github.io/${repository}"
+            base_path="/${repository}"
+          fi
+
+          echo "NEXT_PUBLIC_SITE_URL=${site_url%/}" >> "$GITHUB_ENV"
+          echo "NEXT_PUBLIC_BASE_PATH=${base_path}" >> "$GITHUB_ENV"
+
       - name: Install dependencies
         run: npm ci
 
       - name: Build static export
         run: npm run build
 
-      - name: Copy 404 page for GitHub Pages
-        run: cp out/404/index.html out/404.html
+      - name: Verify static export
+        shell: bash
+        run: |
+          test -f out/index.html
+          test -f out/404.html
+          test -f out/en/index.html
+          test -f out/fa/index.html
+          find out/en/projects -mindepth 2 -maxdepth 2 -name index.html -print -quit | grep -q .
+          find out/fa/projects -mindepth 2 -maxdepth 2 -name index.html -print -quit | grep -q .
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

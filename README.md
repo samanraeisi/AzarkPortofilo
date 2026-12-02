@@ -11,11 +11,12 @@ with no backend, database, CMS, analytics or contact form.
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # production build
-npm start        # serve the production build
+npm run build    # static production export in out/
 npm run lint     # eslint
 npx tsc --noEmit # type check
 ```
+
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for local static preview and GitHub Pages setup.
 
 ## Routes
 
@@ -24,9 +25,9 @@ npx tsc --noEmit # type check
 | `/` | Language landing page (links to `/fa` and `/en`, no IP-based redirect) |
 | `/fa`, `/en` | Localized home page (`fa` → `dir="rtl"`, `en` → `dir="ltr"`) |
 | `/[locale]/projects/[slug]` | Data-driven case study, 404 for unknown or unpublished slugs |
-| `/[locale]/writing/[slug]` | Data-driven article, 404 when no published article exists |
+| `/[locale]/writing/[slug]` | Published data-driven article (none are currently published) |
 | `/sitemap.xml`, `/robots.txt` | Generated from published, indexable content |
-| `/opengraph-image` | Generated social preview (1200×630) |
+| `/opengraph-image.png` | Generated social preview (1200×630) |
 
 Unmatched URLs render a bilingual 404 (`src/app/global-not-found.tsx`).
 
@@ -34,7 +35,6 @@ Unmatched URLs render a bilingual 404 (`src/app/global-not-found.tsx`).
 
 ```
 src/
-  proxy.ts              404 guard: unknown project/article slugs never reach a page
   app/                  routes, metadata routes, global styles
   components/
     shell/              header, mobile navigation, language switch, footer

@@ -9,7 +9,7 @@ Every image, mark and font the site expects, with its purpose and current state.
 | Favicon / app icon | `src/app/icon.svg` | Browser tab mark | Designed geometric fallback (ring + accent dot) matching the header mark. Replace if an official mark exists. |
 | Hero artwork | `src/components/home/HeroVisual.tsx` | Hero visual | Inline SVG: orbital system motif with nodes and a core. Decorative (`aria-hidden` / labelled as decorative). Not a portrait. |
 | Project illustrations | `src/components/projects/ProjectVisual.tsx` | Card and evidence visuals | Three variants: `architecture`, `workflow`, `layers`. Always labelled **Conceptual** wherever they appear as evidence. |
-| Social preview image | `src/app/opengraph-image.tsx` | `og:image` / `twitter:image` | Generated at build time (1200×630) with `next/og`. Referenced absolutely as `https://azark.ir/opengraph-image`. |
+| Social preview image | `src/app/opengraph-image.png/route.tsx` | `og:image` / `twitter:image` | Generated at build time (1200×630) with `next/og`. Referenced absolutely as `https://azark.ir/opengraph-image.png`. |
 
 ## Fonts
 

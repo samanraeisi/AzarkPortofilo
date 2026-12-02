@@ -3,6 +3,7 @@ import type { Dictionary } from "@/content/locales";
 import { Badge } from "@/components/ui/Badge";
 import type { Locale } from "@/lib/locale";
 import type { EvidenceItem } from "@/types/content";
+import { withBasePath } from "@/lib/base-path";
 import { ProjectVisual } from "./ProjectVisual";
 
 export function ProjectEvidenceGallery({
@@ -27,7 +28,7 @@ export function ProjectEvidenceGallery({
             <div className="relative aspect-[16/10] border-b border-foreground/10">
               {item.asset ? (
                 <Image
-                  src={item.asset.src}
+                  src={withBasePath(item.asset.src)}
                   alt={item.asset.alt[locale]}
                   fill
                   sizes="(min-width: 768px) 45vw, 90vw"

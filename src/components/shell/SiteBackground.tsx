@@ -7,7 +7,7 @@ export function SiteBackground() {
       className="pointer-events-none fixed inset-0 z-0 h-dvh overflow-hidden"
     >
       <GhostFibers
-        glowColor="#8b5cf6"
+        glowColor="#10b981"
         layers={3}
         twist={1.2}
         threads={72}
@@ -16,8 +16,8 @@ export function SiteBackground() {
         hoverEffect="focus"
         intro
         mouseInteraction
-        lineColor="#dfd1fc"
-        secondaryColor="#6f4ac5"
+        lineColor="#84cc16"
+        secondaryColor="#06b6d4"
         gradient="depth"
         waves={1}
         volume={0.7}

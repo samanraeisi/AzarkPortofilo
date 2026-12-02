@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { withBasePath } from "@/lib/base-path";
 
 export function HeroVisual({ label }: { label: string }) {
   return (
@@ -13,7 +14,7 @@ export function HeroVisual({ label }: { label: string }) {
         className="ambient-glow absolute inset-8 opacity-60 blur-3xl"
       />
       <Image
-        src="/img/Split-Face%20Cybernetic%20Portrait.png"
+        src={withBasePath("/img/Split-Face%20Cybernetic%20Portrait.png")}
         alt={label}
         fill
         loading="eager"

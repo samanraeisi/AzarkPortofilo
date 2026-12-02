@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { getDictionary } from "@/content/locales";
 import { Container } from "@/components/ui/Container";
+import { withBasePath } from "@/lib/base-path";
 import { localePath, type Locale } from "@/lib/locale";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { HeaderBrandLabel } from "./HeaderBrandLabel";
@@ -25,7 +26,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             className="grid size-9 place-items-center"
           >
             <Image
-              src="/logo/Futuristic%20White%20Angular%20Monogram.png"
+              src={withBasePath("/logo/Futuristic%20White%20Angular%20Monogram.png")}
               alt=""
               width={36}
               height={36}

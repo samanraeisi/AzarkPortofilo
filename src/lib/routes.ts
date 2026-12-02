@@ -1,4 +1,5 @@
 import { articles } from "@/content/writing";
+import { stripBasePath } from "./base-path";
 import { isLocale, type Locale, splitLocalePath } from "./locale";
 
 /**
@@ -10,7 +11,7 @@ import { isLocale, type Locale, splitLocalePath } from "./locale";
  *   instead of a broken route.
  */
 export function getAlternatePath(pathname: string, target: Locale): string {
-  const { locale, rest } = splitLocalePath(pathname);
+  const { locale, rest } = splitLocalePath(stripBasePath(pathname));
 
   if (!locale) {
     return `/${target}`;

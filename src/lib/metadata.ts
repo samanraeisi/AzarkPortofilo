@@ -17,7 +17,7 @@ interface PageMetadataInput {
 }
 
 const OG_IMAGE = {
-  url: `${SITE_URL}/opengraph-image`,
+  url: `${SITE_URL}/opengraph-image.png`,
   width: 1200,
   height: 630,
 };
