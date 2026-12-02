@@ -25,9 +25,9 @@ type PageTransitionEffect =
   | 'random';
 
 type Effect = Exclude<PageTransitionEffect, 'random'>;
-type EntryEffect = 'rise' | 'zoom' | 'blur';
+type EntryEffect = 'fade';
 
-const ENTRY_EFFECTS: EntryEffect[] = ['rise', 'zoom', 'blur'];
+const ENTRY_EFFECTS: EntryEffect[] = ['fade'];
 
 type Frame = {
   width: number;

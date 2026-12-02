@@ -289,35 +289,6 @@
       box-shadow var(--motion-ui) var(--ease-standard);
   }
 
-  .header-nav-link::after {
-    position: absolute;
-    top: calc(100% + 0.6rem);
-    left: 50%;
-    z-index: 50;
-    padding: 0.4rem 0.65rem;
-    border: 1px solid color-mix(in srgb, var(--color-foreground) 12%, transparent);
-    border-radius: 0.5rem;
-    background: var(--color-surface-deep);
-    color: var(--color-foreground);
-    content: attr(data-tooltip);
-    font-size: 0.72rem;
-    font-weight: 500;
-    line-height: 1.3;
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-    transform: translate(-50%, -3px);
-    transition:
-      opacity var(--motion-fast) var(--ease-standard),
-      transform var(--motion-fast) var(--ease-standard);
-  }
-
-  .header-nav-link:hover::after,
-  .header-nav-link:focus-visible::after {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
-
   .header-desktop-nav {
     display: none;
   }
@@ -411,6 +382,10 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+[data-slot="page-transition"][data-entry-effect="fade"] {
+  animation: az-page-fade-in var(--motion-page) var(--ease-emphasized) both;
+}
+
 [data-slot="page-transition"][data-entry-effect="rise"] {
   animation: az-page-rise-in var(--motion-page) var(--ease-emphasized) both;
 }
@@ -492,6 +467,15 @@
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+@keyframes az-page-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 

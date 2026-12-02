@@ -70,7 +70,7 @@ if (navigation?.type === "reload") {
         </Script>
         <SiteBackground />
         <PageTransition
-          effect="random"
+          effect="fade"
           className="relative z-10 flex min-h-dvh flex-col"
         >
           <a

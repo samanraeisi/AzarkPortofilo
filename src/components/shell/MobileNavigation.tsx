@@ -8,6 +8,11 @@ import {
   CloseIcon,
   MenuIcon,
 } from "@/components/ui/icons";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { NavigationIcon } from "./NavigationIcon";
 import type { NavItem } from "./nav";
 
@@ -98,17 +103,26 @@ export function MobileNavigation({
 
   return (
     <>
-      <button
-        ref={triggerRef}
-        type="button"
-        aria-expanded={open}
-        aria-controls="mobile-navigation"
-        aria-label={open ? labels.close : labels.open}
-        onClick={() => (open ? close() : setOpen(true))}
-        className="header-menu-trigger size-10 items-center justify-center rounded-xl text-foreground/80 transition-colors hover:bg-accent/5 hover:text-accent"
-      >
-        {open ? <CloseIcon /> : <MenuIcon />}
-      </button>
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <button
+              ref={triggerRef}
+              type="button"
+              aria-expanded={open}
+              aria-controls="mobile-navigation"
+              aria-label={open ? labels.close : labels.open}
+              onClick={() => (open ? close() : setOpen(true))}
+              className="header-menu-trigger size-10 items-center justify-center rounded-xl text-foreground/80 transition-colors hover:bg-accent/5 hover:text-accent"
+            />
+          }
+        >
+          {open ? <CloseIcon /> : <MenuIcon />}
+        </TooltipTrigger>
+        <TooltipContent side="bottom">
+          {open ? labels.close : labels.open}
+        </TooltipContent>
+      </Tooltip>
 
       <button
         type="button"
@@ -146,14 +160,21 @@ export function MobileNavigation({
             <h2 className="text-xs font-semibold tracking-[0.12em] text-foreground/45 uppercase">
               {labels.nav}
             </h2>
-            <button
-              type="button"
-              aria-label={labels.close}
-              onClick={close}
-              className="grid size-10 place-items-center rounded-lg text-foreground/70 hover:bg-foreground/5 hover:text-accent"
-            >
-              <CloseIcon />
-            </button>
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <button
+                    type="button"
+                    aria-label={labels.close}
+                    onClick={close}
+                    className="grid size-10 place-items-center rounded-lg text-foreground/70 hover:bg-foreground/5 hover:text-accent"
+                  />
+                }
+              >
+                <CloseIcon />
+              </TooltipTrigger>
+              <TooltipContent>{labels.close}</TooltipContent>
+            </Tooltip>
           </div>
           <ul className="flex flex-col gap-1">
             {items.map((item) => (
