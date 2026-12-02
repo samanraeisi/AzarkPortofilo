@@ -307,6 +307,20 @@
     .mobile-navigation-backdrop {
       display: none;
     }
+
+    .header-brand,
+    .header-controls {
+      transition:
+        opacity var(--motion-ui) var(--ease-standard),
+        visibility var(--motion-ui) var(--ease-standard);
+    }
+
+    .site-header[data-scrolled="true"] .header-brand,
+    .site-header[data-scrolled="true"] .header-controls {
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
   }
 
   .header-locale,

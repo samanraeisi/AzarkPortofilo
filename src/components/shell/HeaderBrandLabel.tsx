@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import FocusBlurResolve from "@/components/smoothui/focus-blur-resolve";
 
 export function HeaderBrandLabel() {
   const [centered, setCentered] = useState(false);
@@ -59,7 +60,7 @@ export function HeaderBrandLabel() {
 
   return (
     <span className="header-brand__label" data-centered={centered}>
-      Azark
+      <FocusBlurResolve delay={1000}>AZARK</FocusBlurResolve>
     </span>
   );
 }

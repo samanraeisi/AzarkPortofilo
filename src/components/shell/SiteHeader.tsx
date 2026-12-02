@@ -13,6 +13,7 @@ import { withBasePath } from "@/lib/base-path";
 import { localePath, type Locale } from "@/lib/locale";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { HeaderBrandLabel } from "./HeaderBrandLabel";
+import { HeaderScrollShell } from "./HeaderScrollShell";
 import { MobileNavigation } from "./MobileNavigation";
 import { NavigationIcon } from "./NavigationIcon";
 import { buildNavItems } from "./nav";
@@ -23,7 +24,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
 
   return (
     <TooltipProvider>
-      <header className="site-header sticky top-0 z-40">
+      <HeaderScrollShell>
         <Container className="site-header__inner flex h-[var(--az-header-height)] min-w-0 items-center justify-between gap-2 sm:gap-4">
           <Link
             href={localePath(locale)}
@@ -55,7 +56,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             >
               <GlassSurface
                 width={440}
-                height={64}
+                height={56}
                 borderRadius={32}
                 borderWidth={0.07}
                 blur={12}
@@ -105,7 +106,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             />
           </div>
         </Container>
-      </header>
+      </HeaderScrollShell>
     </TooltipProvider>
   );
 }
