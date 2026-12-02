@@ -34,7 +34,7 @@ const en = {
     name: "AZARK",
     eyebrow: "Systems Engineer",
     role: "Systems Engineer · AI Systems & Product Builder",
-    tagline: "Build What You Envision.",
+    tagline: "Build What\nYou Envision.",
     intro:
       "I explore how ideas, technologies, and systems connect — then turn that understanding into practical products and working solutions.",
     primaryCta: "Explore Projects",

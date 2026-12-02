@@ -1,6 +1,12 @@
 import type { Dictionary } from "@/content/locales";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading, SectionShell } from "@/components/ui/SectionHeading";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 export function MindsetSection({ t }: { t: Dictionary }) {
   return (
@@ -12,30 +18,35 @@ export function MindsetSection({ t }: { t: Dictionary }) {
             eyebrow={t.mindset.eyebrow}
             title={t.mindset.heading}
           />
-          <div className="flex flex-col border-t border-foreground/15 lg:pt-0">
+          <div className="flex flex-col lg:pt-0">
             <p className="max-w-xl border-b border-foreground/10 py-7 text-pretty text-base leading-[1.9] text-foreground/75 sm:text-[1.0625rem]">
               {t.mindset.body}
             </p>
-            <ol className="divide-y divide-foreground/10">
+            <Accordion className="border-t border-foreground/15">
               {t.mindset.principles.map((principle, index) => (
-                <li
+                <AccordionItem
                   key={principle.title}
-                  className="grid grid-cols-[2.25rem_1fr] gap-4 py-5"
+                  value={String(index + 1)}
+                  className="border-foreground/10"
                 >
-                  <span className="latin pt-0.5 text-[0.65rem] font-medium tracking-[0.16em] text-accent/70">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <div className="flex flex-col gap-1.5">
-                    <span className="text-sm font-semibold text-foreground">
-                      {principle.title}
+                  <AccordionTrigger className="rounded-none px-0 py-5 text-left hover:no-underline">
+                    <span className="grid grid-cols-[2.25rem_1fr] items-center gap-4">
+                      <span className="latin text-[0.65rem] font-medium tracking-[0.16em] text-accent/70">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="text-sm font-semibold text-foreground">
+                        {principle.title}
+                      </span>
                     </span>
-                    <span className="max-w-lg text-[0.8rem] leading-relaxed text-foreground/60">
+                  </AccordionTrigger>
+                  <AccordionContent className="pl-10 pb-5 text-[0.8rem] leading-relaxed text-foreground/60">
+                    <span className="block max-w-lg">
                       {principle.body}
                     </span>
-                  </div>
-                </li>
+                  </AccordionContent>
+                </AccordionItem>
               ))}
-            </ol>
+            </Accordion>
           </div>
         </div>
       </Container>

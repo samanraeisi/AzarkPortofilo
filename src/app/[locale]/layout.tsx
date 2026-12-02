@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import Script from "next/script";
 import { getDictionary } from "@/content/locales";
 import { SiteFooter } from "@/components/shell/SiteFooter";
 import { SiteHeader } from "@/components/shell/SiteHeader";
 import { SiteBackground } from "@/components/shell/SiteBackground";
+import { PageTransition } from "@/components/animate-ui/components/page-transition";
 import { fontVariables } from "@/lib/fonts";
 import {
   LOCALES,
@@ -41,10 +43,26 @@ export default async function LocaleLayout({
       lang={locale}
       dir={getDirection(locale)}
       className={`${fontVariables} h-full antialiased`}
+      style={{ backgroundColor: "#0b0a12" }}
     >
       <body className="flex min-h-dvh flex-col">
+        <Script id="scroll-top-on-refresh" strategy="beforeInteractive">
+          {`const navigation = performance.getEntriesByType("navigation")[0];
+if (navigation?.type === "reload") {
+  history.scrollRestoration = "manual";
+  addEventListener("load", () => {
+    requestAnimationFrame(() => {
+      history.scrollRestoration = "auto";
+      scrollTo({ top: 0, left: 0, behavior: "instant" });
+    });
+  }, { once: true });
+}`}
+        </Script>
         <SiteBackground />
-        <div className="relative z-10 flex min-h-dvh flex-col">
+        <PageTransition
+          effect="random"
+          className="relative z-10 flex min-h-dvh flex-col"
+        >
           <a
             href="#main-content"
             className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-50 focus:rounded-full focus:bg-accent focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-background"
@@ -56,7 +74,7 @@ export default async function LocaleLayout({
             {children}
           </main>
           <SiteFooter locale={locale} />
-        </div>
+        </PageTransition>
       </body>
     </html>
   );

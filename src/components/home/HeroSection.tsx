@@ -2,6 +2,10 @@ import type { Dictionary } from "@/content/locales";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { ArrowIcon } from "@/components/ui/icons";
+import {
+  TypingText,
+  TypingTextCursor,
+} from "@animate-ui/react/primitives/texts/typing";
 import { localeAnchor, type Locale } from "@/lib/locale";
 import { HeroVisual } from "./HeroVisual";
 
@@ -13,7 +17,7 @@ export function HeroSection({ locale, t }: { locale: Locale; t: Dictionary }) {
         className="ambient-glow pointer-events-none absolute inset-x-0 -top-40 h-[34rem] opacity-25"
       />
       <Container className="relative grid min-w-0 gap-10 pt-10 pb-14 sm:pt-20 sm:pb-20 lg:grid-cols-[1.12fr_0.88fr] lg:items-end lg:gap-12 lg:pt-20 lg:pb-24">
-        <div className="hero-reveal flex min-w-0 w-full max-w-[42rem] flex-col gap-6 sm:border-s sm:border-accent/25 sm:ps-7 lg:ps-8">
+        <div className="flex min-w-0 w-full max-w-[42rem] flex-col gap-6 sm:border-s sm:border-accent/25 sm:ps-7 lg:ps-8">
           <p className="flex items-center gap-3 text-[0.7rem] font-medium tracking-[0.24em] text-complement uppercase">
             <span aria-hidden="true" className="h-px w-7 bg-complement/70" />
             {t.hero.eyebrow}
@@ -23,7 +27,22 @@ export function HeroSection({ locale, t }: { locale: Locale; t: Dictionary }) {
             <span className="mb-4 block text-[0.68rem] font-medium tracking-[0.44em] text-foreground/45 uppercase">
               AZARK
             </span>
-            {t.hero.tagline}
+            <TypingText
+              text={t.hero.tagline}
+              duration={65}
+              delay={250}
+              inView
+              className="block min-h-[2.24em] whitespace-pre-line sm:min-h-[2.04em]"
+            >
+              <TypingTextCursor
+                style={{
+                  height: "0.85em",
+                  width: "2px",
+                  transform: "translateY(0.08em)",
+                  backgroundColor: "var(--color-accent)",
+                }}
+              />
+            </TypingText>
           </h1>
 
           <p className="w-full max-w-xl text-pretty text-[0.82rem] leading-relaxed font-medium text-accent/90 rtl:text-right ltr:text-left sm:text-base">
