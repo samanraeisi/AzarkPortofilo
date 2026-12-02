@@ -1,3 +1,5 @@
+export const dynamic = "force-static";
+
 import type { MetadataRoute } from "next";
 import { getArticles, getProjects } from "@/lib/content";
 import { LOCALES, localePath } from "@/lib/locale";
