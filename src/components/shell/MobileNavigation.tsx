@@ -8,6 +8,7 @@ import {
   CloseIcon,
   MenuIcon,
 } from "@/components/ui/icons";
+import { NavigationIcon } from "./NavigationIcon";
 import type { NavItem } from "./nav";
 
 const FOCUSABLE = 'a[href], button:not([disabled])';
@@ -15,9 +16,11 @@ const FOCUSABLE = 'a[href], button:not([disabled])';
 export function MobileNavigation({
   items,
   labels,
+  direction,
 }: {
   items: NavItem[];
   labels: { open: string; close: string; nav: string };
+  direction: "rtl" | "ltr";
 }) {
   const [open, setOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
@@ -125,9 +128,13 @@ export function MobileNavigation({
         aria-hidden={!open}
         inert={!open}
         data-open={open}
-        className="mobile-navigation-panel absolute inset-x-0 top-full z-30 h-[calc(100dvh-var(--az-header-height))] w-full border-t border-foreground/10 bg-background/95 shadow-[0_20px_50px_rgba(0,0,0,0.28)] backdrop-blur-xl"
+        className="mobile-navigation-panel absolute end-0 top-full z-30 h-[calc(100dvh-var(--az-header-height))] w-[min(88vw,22rem)] border-s border-foreground/10 bg-background/95 shadow-[0_20px_50px_rgba(0,0,0,0.28)] backdrop-blur-xl"
         initial={false}
-        animate={open ? { opacity: 1, y: 0 } : { opacity: 0, y: -18 }}
+        animate={
+          open
+            ? { opacity: 1, x: 0 }
+            : { opacity: 0, x: direction === "rtl" ? "-100%" : "100%" }
+        }
         transition={
           shouldReduceMotion
             ? { duration: 0 }
@@ -135,17 +142,25 @@ export function MobileNavigation({
         }
         style={{ pointerEvents: open ? "auto" : "none" }}
       >
-        <nav aria-label={labels.nav} className="container-page py-3">
-          <ul className="flex flex-col">
+        <nav aria-label={labels.nav} className="px-4 py-5 sm:px-6">
+          <h2 className="mb-4 border-b border-foreground/10 pb-4 text-xs font-semibold tracking-[0.12em] text-foreground/45 uppercase">
+            {labels.nav}
+          </h2>
+          <ul className="flex flex-col gap-1">
             {items.map((item) => (
               <li key={item.id}>
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="mobile-nav-link flex items-center justify-between border-b border-foreground/10 px-3 py-2 text-sm font-medium text-foreground/85 hover:bg-accent/5 hover:text-accent"
+                  className="mobile-nav-link flex min-h-12 items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-foreground/75 hover:bg-accent/8 hover:text-accent"
                 >
-                  {item.label}
-                  <ArrowUpRightIcon className="size-4 shrink-0 text-accent/55" />
+                  <span className="flex min-w-0 items-center gap-3">
+                    <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-foreground/10 bg-surface/70 text-accent/80">
+                      <NavigationIcon id={item.id} className="size-[1.125rem]" />
+                    </span>
+                    <span className="truncate">{item.label}</span>
+                  </span>
+                  <ArrowUpRightIcon className="size-4 shrink-0 text-foreground/35 rtl:rotate-[-90deg]" />
                 </Link>
               </li>
             ))}
