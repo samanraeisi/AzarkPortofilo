@@ -79,7 +79,6 @@ export function MobileNavigation({
     document.addEventListener("keydown", onKeyDown);
 
     const preventBackgroundScroll = (event: WheelEvent | TouchEvent) => {
-      if (event.target instanceof Node && panel?.contains(event.target)) return;
       event.preventDefault();
     };
 
@@ -119,7 +118,7 @@ export function MobileNavigation({
         disabled={!open}
         data-open={open}
         onClick={close}
-        className="mobile-navigation-backdrop absolute inset-x-0 top-full z-20 h-[calc(100dvh-var(--az-header-height))] bg-background/35 backdrop-blur-[2px]"
+        className="mobile-navigation-backdrop fixed inset-0 z-20 bg-background/35 backdrop-blur-[2px]"
       />
 
       <motion.div
@@ -128,7 +127,7 @@ export function MobileNavigation({
         aria-hidden={!open}
         inert={!open}
         data-open={open}
-        className="mobile-navigation-panel absolute end-0 top-full z-30 h-[calc(100dvh-var(--az-header-height))] w-[min(88vw,22rem)] border-s border-foreground/10 bg-background/95 shadow-[0_20px_50px_rgba(0,0,0,0.28)] backdrop-blur-xl"
+        className="mobile-navigation-panel fixed inset-y-0 end-0 z-30 h-dvh w-[75vw] border-s border-foreground/10 bg-background/95 shadow-[0_20px_50px_rgba(0,0,0,0.28)] backdrop-blur-xl"
         initial={false}
         animate={
           open
@@ -142,20 +141,30 @@ export function MobileNavigation({
         }
         style={{ pointerEvents: open ? "auto" : "none" }}
       >
-        <nav aria-label={labels.nav} className="px-4 py-5 sm:px-6">
-          <h2 className="mb-4 border-b border-foreground/10 pb-4 text-xs font-semibold tracking-[0.12em] text-foreground/45 uppercase">
-            {labels.nav}
-          </h2>
+        <nav aria-label={labels.nav} className="px-4 py-3 sm:px-6">
+          <div className="mb-3 flex items-center justify-between border-b border-foreground/10 pb-3">
+            <h2 className="text-xs font-semibold tracking-[0.12em] text-foreground/45 uppercase">
+              {labels.nav}
+            </h2>
+            <button
+              type="button"
+              aria-label={labels.close}
+              onClick={close}
+              className="grid size-10 place-items-center rounded-lg text-foreground/70 hover:bg-foreground/5 hover:text-accent"
+            >
+              <CloseIcon />
+            </button>
+          </div>
           <ul className="flex flex-col gap-1">
             {items.map((item) => (
               <li key={item.id}>
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="mobile-nav-link flex min-h-12 items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-foreground/75 hover:bg-accent/8 hover:text-accent"
+                  className="mobile-nav-link flex min-h-12 items-center justify-between gap-3 rounded-xl px-3 py-2 text-sm font-medium text-foreground/75 hover:bg-accent/8 hover:text-accent"
                 >
                   <span className="flex min-w-0 items-center gap-3">
-                    <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-foreground/10 bg-surface/70 text-accent/80">
+                    <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-foreground/10 bg-surface/70 text-accent/80">
                       <NavigationIcon id={item.id} className="size-[1.125rem]" />
                     </span>
                     <span className="truncate">{item.label}</span>

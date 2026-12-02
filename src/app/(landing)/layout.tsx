@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { getDictionary } from "@/content/locales";
+import { SiteFooter } from "@/components/shell/SiteFooter";
+import { SiteHeader } from "@/components/shell/SiteHeader";
 import { SiteBackground } from "@/components/shell/SiteBackground";
 import { fontVariables } from "@/lib/fonts";
 import { SITE_URL } from "@/lib/site";
@@ -41,11 +44,25 @@ export const metadata: Metadata = {
 };
 
 export default function LandingLayout({ children }: { children: ReactNode }) {
+  const t = getDictionary("en");
+
   return (
     <html lang="en" dir="ltr" className={`${fontVariables} h-full antialiased`}>
       <body className="flex min-h-dvh flex-col">
         <SiteBackground />
-        <div className="relative z-10 flex min-h-dvh flex-col">{children}</div>
+        <div className="relative z-10 flex min-h-dvh flex-col">
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-50 focus:rounded-full focus:bg-accent focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-background"
+          >
+            {t.a11y.skipToContent}
+          </a>
+          <SiteHeader locale="en" />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <SiteFooter locale="en" />
+        </div>
       </body>
     </html>
   );

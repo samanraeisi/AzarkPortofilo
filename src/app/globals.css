@@ -263,7 +263,6 @@
   .site-header {
     position: relative;
     isolation: isolate;
-    box-shadow: 0 10px 32px rgb(0 0 0 / 0.12);
   }
 
   .site-header__inner {
@@ -271,6 +270,8 @@
   }
 
   .header-brand__label {
+    position: relative;
+    top: 2px;
     color: var(--color-foreground);
     font-size: 0.95rem;
     font-weight: 600;
@@ -456,11 +457,8 @@ body {
 }
 
 .mobile-navigation-panel {
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-    border-start-end-radius: 0.75rem;
-    border-end-end-radius: 0.75rem;
+  border-start-start-radius: 0.75rem;
+  border-end-start-radius: 0.75rem;
 }
 
   .footer-brand,
