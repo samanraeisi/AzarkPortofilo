@@ -344,6 +344,14 @@
       );
   }
 
+  .site-background__hero-glow {
+    display: none;
+  }
+
+  body:has(#top) .site-background__hero-glow {
+    display: block;
+  }
+
 }
 /*
  ---break---

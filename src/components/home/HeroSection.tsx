@@ -12,10 +12,6 @@ import { HeroVisual } from "./HeroVisual";
 export function HeroSection({ locale, t }: { locale: Locale; t: Dictionary }) {
   return (
     <section id="top" className="relative isolate overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="ambient-glow pointer-events-none absolute inset-x-0 -top-40 h-[34rem] opacity-25"
-      />
       <Container className="relative grid min-w-0 gap-10 pt-10 pb-14 sm:pt-20 sm:pb-20 lg:grid-cols-[1.12fr_0.88fr] lg:items-end lg:gap-12 lg:pt-20 lg:pb-24">
         <div className="flex min-w-0 w-full max-w-[42rem] flex-col gap-6 sm:border-s sm:border-accent/25 sm:ps-7 lg:ps-8">
           <p className="flex items-center gap-3 text-[0.7rem] font-medium tracking-[0.24em] text-complement uppercase">

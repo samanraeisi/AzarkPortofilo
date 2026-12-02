@@ -6,6 +6,10 @@ export function SiteBackground() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 h-dvh overflow-hidden"
     >
+      <div
+        className="site-background__hero-glow ambient-glow pointer-events-none absolute inset-x-0 h-[34rem] opacity-25"
+        style={{ top: "calc(var(--az-header-height) - 10rem)" }}
+      />
       <GhostFibers
         glowColor="#10b981"
         layers={3}
