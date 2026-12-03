@@ -17,7 +17,7 @@ export function ThinkDesignBuild({ t }: { t: Dictionary }) {
     hidden: { scaleX: 0 },
     visible: {
       scaleX: 1,
-      transition: { duration: reduceMotion ? 0 : 1.15, ease: "easeOut" },
+      transition: { duration: reduceMotion ? 0 : 1.15, ease: "easeOut" as const },
     },
   };
   const stepVariants = {
@@ -25,7 +25,7 @@ export function ThinkDesignBuild({ t }: { t: Dictionary }) {
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: reduceMotion ? 0 : 0.42, ease: "easeOut" },
+      transition: { duration: reduceMotion ? 0 : 0.42, ease: "easeOut" as const },
     },
   };
 

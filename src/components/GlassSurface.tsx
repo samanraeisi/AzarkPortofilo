@@ -453,17 +453,20 @@ const GlassSurface = ({
   const mapUrlRef = useRef('');
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const settingsRef = useRef<GlassSettings | null>(null);
-  settingsRef.current = {
-    backdrop,
-    displace,
-    saturation,
-    distortionScale,
-    redOffset,
-    greenOffset,
-    blueOffset,
-    xChannel,
-    yChannel
-  };
+
+  useEffect(() => {
+    settingsRef.current = {
+      backdrop,
+      displace,
+      saturation,
+      distortionScale,
+      redOffset,
+      greenOffset,
+      blueOffset,
+      xChannel,
+      yChannel
+    };
+  }, [backdrop, displace, saturation, distortionScale, redOffset, greenOffset, blueOffset, xChannel, yChannel]);
 
   const generateDisplacementMap = () => {
     const rect = containerRef.current?.getBoundingClientRect();
@@ -566,6 +569,24 @@ const GlassSurface = ({
 
   const shapeImage = shape && loaded.src === shape ? loaded.image : null;
 
+  const supportsSVGFilters = () => {
+    if (typeof window === 'undefined' || typeof document === 'undefined') {
+      return false;
+    }
+
+    const isWebkit = /Safari/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent);
+    const isFirefox = /Firefox/.test(navigator.userAgent);
+
+    if (isWebkit || isFirefox) {
+      return false;
+    }
+
+    const div = document.createElement('div');
+    div.style.backdropFilter = `url(#${filterId})`;
+
+    return div.style.backdropFilter !== '';
+  };
+
   useEffect(() => {
     const element = containerRef.current;
     const w = element?.offsetWidth || 0;
@@ -593,11 +614,15 @@ const GlassSurface = ({
   }, [shape, loaded, boxSize, borderWidth, blur, opacity, brightness]);
 
   useEffect(() => {
-    setSvgSupported(supportsSVGFilters());
-    setBlurSupported(
-      CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)')
-    );
-    setChecked(true);
+    const frame = requestAnimationFrame(() => {
+      setSvgSupported(supportsSVGFilters());
+      setBlurSupported(
+        CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)')
+      );
+      setChecked(true);
+    });
+
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   const webgl =
@@ -832,24 +857,6 @@ const GlassSurface = ({
       gl.deleteProgram(program);
     };
   }, [webgl]);
-
-  const supportsSVGFilters = () => {
-    if (typeof window === 'undefined' || typeof document === 'undefined') {
-      return false;
-    }
-
-    const isWebkit = /Safari/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent);
-    const isFirefox = /Firefox/.test(navigator.userAgent);
-
-    if (isWebkit || isFirefox) {
-      return false;
-    }
-
-    const div = document.createElement('div');
-    div.style.backdropFilter = `url(#${filterId})`;
-
-    return div.style.backdropFilter !== '';
-  };
 
   const outline = shape && art?.src === shape && !art.failed ? art : null;
   const maskUrl = outline ? `url("${outline.src.replace(/"/g, '%22').replace(/[\n\r]+/g, ' ')}")` : '';
